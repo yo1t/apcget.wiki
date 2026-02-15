@@ -1,8 +1,8 @@
 # apcget Wiki
 
-A Python script to retrieve UPS status from the APC PowerChute Serial Shutdown for Business web interface.
+A Python script to retrieve UPS status from the APC PowerChute Serial Shutdown for Business web interface. Supports command-line output, JSON, MQTT (Home Assistant), and Zabbix trapper integration.
 
-APC PowerChute Serial Shutdown for Business の Web インターフェースから UPS ステータスを取得する Python スクリプトです。
+APC PowerChute Serial Shutdown for Business の Web インターフェースから UPS ステータスを取得する Python スクリプトです。コマンドライン出力のほか、JSON、MQTT（Home Assistant）、Zabbix トラッパー連携に対応しています。
 
 ---
 
