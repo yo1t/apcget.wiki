@@ -46,7 +46,7 @@ Zabbix にホストを作成し（例: `ups-living`）、以下の **トラッ�
 ## データ送信
 
 ```bash
-python3 apcget.py 192.168.1.100 administrator password \
+python3 apcget.py 192.168.1.100 your_username your_password \
   --zabbix-send 10.0.0.1 \
   --zabbix-host ups-living
 ```

@@ -18,20 +18,22 @@ Or simply download `apcget.py` directly.
 
 ## Quick Start
 
+> `your_username` and `your_password` are the credentials you configured in PowerChute (not OS credentials).
+
 ### 1. Get UPS load (default)
 
 ```bash
-python3 apcget.py 192.168.1.100 administrator password
+python3 apcget.py 192.168.1.100 your_username your_password
 # Output: 19.0
 ```
 
 ### 2. Get specific items
 
 ```bash
-python3 apcget.py 192.168.1.100 administrator password --battery
+python3 apcget.py 192.168.1.100 your_username your_password --battery
 # Output: 100.0
 
-python3 apcget.py 192.168.1.100 administrator password --load --runtime --voltage
+python3 apcget.py 192.168.1.100 your_username your_password --load --runtime --voltage
 # Output: 19.0 29 102.0
 ```
 
@@ -42,7 +44,7 @@ Create `~/.apcget.conf`:
 ```ini
 [powerchute]
 ip = 192.168.1.100
-username = administrator
+username = your_username
 password = your_password
 ```
 

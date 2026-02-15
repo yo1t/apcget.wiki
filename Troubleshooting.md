@@ -18,7 +18,7 @@ This should not occur because the script disables SSL verification. If you see t
 
 - Verify your username and password
 - Try logging in via the browser at `https://<IP>:6547/`
-- Default username is usually `administrator`
+- Use the username and password you configured in PowerChute
 
 ### `既にログオン` (Already logged on)
 

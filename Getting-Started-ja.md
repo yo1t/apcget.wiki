@@ -20,20 +20,22 @@ cd apcget
 
 ## クイックスタート
 
+> `your_username` と `your_password` は PowerChute で設定した認証情報です（OS のユーザではありません）。
+
 ### 1. UPS負荷を取得（デフォルト）
 
 ```bash
-python3 apcget.py 192.168.1.100 administrator password
+python3 apcget.py 192.168.1.100 your_username your_password
 # 出力: 19.0
 ```
 
 ### 2. 項目を指定して取得
 
 ```bash
-python3 apcget.py 192.168.1.100 administrator password --battery
+python3 apcget.py 192.168.1.100 your_username your_password --battery
 # 出力: 100.0
 
-python3 apcget.py 192.168.1.100 administrator password --load --runtime --voltage
+python3 apcget.py 192.168.1.100 your_username your_password --load --runtime --voltage
 # 出力: 19.0 29 102.0
 ```
 
@@ -44,7 +46,7 @@ python3 apcget.py 192.168.1.100 administrator password --load --runtime --voltag
 ```ini
 [powerchute]
 ip = 192.168.1.100
-username = administrator
+username = your_username
 password = your_password
 ```
 

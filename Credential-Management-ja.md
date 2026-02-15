@@ -15,7 +15,7 @@
 ```ini
 [powerchute]
 ip = 192.168.1.100
-username = administrator
+username = your_username
 password = your_password
 ```
 
@@ -45,7 +45,7 @@ UPSごとに設定ファイルを作成:
 # ~/.apcget-ups1.conf
 [powerchute]
 ip = 192.168.1.100
-username = administrator
+username = your_username
 password = password1
 ```
 
@@ -53,7 +53,7 @@ password = password1
 # ~/.apcget-ups2.conf
 [powerchute]
 ip = 192.168.1.101
-username = administrator
+username = your_username
 password = password2
 ```
 
@@ -72,7 +72,7 @@ python3 apcget.py --config ~/.apcget-ups2.conf
 
 ```bash
 export APCGET_IP=192.168.1.100
-export APCGET_USERNAME=administrator
+export APCGET_USERNAME=your_username
 export APCGET_PASSWORD='your_password'
 python3 apcget.py
 ```
@@ -80,7 +80,7 @@ python3 apcget.py
 ## 方法3: コマンドライン引数
 
 ```bash
-python3 apcget.py 192.168.1.100 administrator password
+python3 apcget.py 192.168.1.100 your_username your_password
 ```
 
 > **注意:** コマンドライン引数にパスワードを直接指定すると、`ps` コマンドやシェル履歴から閲覧される可能性があります。設定ファイルまたは環境変数の使用を推奨します。
@@ -93,7 +93,7 @@ python3 apcget.py 192.168.1.100 administrator password
 # ~/.apcget.conf
 [powerchute]
 ip = 192.168.1.100
-username = administrator
+username = your_username
 ```
 
 ```bash

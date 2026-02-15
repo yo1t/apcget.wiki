@@ -44,7 +44,7 @@ Create a host in Zabbix (e.g., `ups-living`) and add the following **trapper** i
 ## Sending Data
 
 ```bash
-python3 apcget.py 192.168.1.100 administrator password \
+python3 apcget.py 192.168.1.100 your_username your_password \
   --zabbix-send 10.0.0.1 \
   --zabbix-host ups-living
 ```

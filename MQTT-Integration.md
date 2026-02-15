@@ -24,7 +24,7 @@ pip3 install paho-mqtt
 ## Sending Data
 
 ```bash
-python3 apcget.py 192.168.1.100 administrator password \
+python3 apcget.py 192.168.1.100 your_username your_password \
   --mqtt-send 192.168.1.200 \
   --mqtt-topic apcget/my-ups    # topic name can be any string you like
 ```

@@ -13,7 +13,7 @@ Create `~/.apcget.conf`:
 ```ini
 [powerchute]
 ip = 192.168.1.100
-username = administrator
+username = your_username
 password = your_password
 ```
 
@@ -43,13 +43,13 @@ Create separate config files for each UPS:
 # ~/.apcget-ups1.conf
 [powerchute]
 ip = 192.168.1.100
-username = administrator
+username = your_username
 password = password1
 
 # ~/.apcget-ups2.conf
 [powerchute]
 ip = 192.168.1.101
-username = administrator
+username = your_username
 password = password2
 ```
 
@@ -68,7 +68,7 @@ python3 apcget.py --config ~/.apcget-ups2.conf
 
 ```bash
 export APCGET_IP=192.168.1.100
-export APCGET_USERNAME=administrator
+export APCGET_USERNAME=your_username
 export APCGET_PASSWORD='your_password'
 python3 apcget.py
 ```
@@ -76,7 +76,7 @@ python3 apcget.py
 ## Method 3: Command-line Arguments
 
 ```bash
-python3 apcget.py 192.168.1.100 administrator password
+python3 apcget.py 192.168.1.100 your_username your_password
 ```
 
 > **Warning:** Passing passwords as command-line arguments exposes them via `ps` command and shell history. Use a config file or environment variables instead.
@@ -89,7 +89,7 @@ You can combine methods. For example, set IP and username in a config file, and 
 # ~/.apcget.conf
 [powerchute]
 ip = 192.168.1.100
-username = administrator
+username = your_username
 ```
 
 ```bash
