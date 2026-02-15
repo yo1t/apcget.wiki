@@ -24,13 +24,13 @@ brew install mosquitto
 ```bash
 python3 apcget.py 192.168.1.100 administrator password \
   --mqtt-send 192.168.1.200 \
-  --mqtt-topic apcget/ups-living
+  --mqtt-topic apcget/my-ups    # トピック名は任意の文字列を指定可能
 ```
 
 | オプション | 説明 | デフォルト |
 |---|---|---|
 | `--mqtt-send` | MQTT ブローカーのアドレス | (なし) |
-| `--mqtt-topic` | MQTT トピック | apcget/ups |
+| `--mqtt-topic` | MQTT トピック（例: `apcget/ups-living`, `apcget/ups-office`） | apcget/ups |
 | `--mqtt-port` | MQTT ブローカーのポート | 1883 |
 | `--mqtt-user` | MQTT 認証ユーザ名 | (なし) |
 | `--mqtt-password` | MQTT 認証パスワード | (なし) |
@@ -55,7 +55,7 @@ python3 apcget.py 192.168.1.100 administrator password \
 ```bash
 python3 apcget.py --config ~/.apcget.conf \
   --mqtt-send 192.168.1.200 \
-  --mqtt-topic apcget/ups-living \
+  --mqtt-topic apcget/my-ups \
   --mqtt-user mqttuser \
   --mqtt-password mqttpass
 ```
@@ -71,32 +71,32 @@ python3 apcget.py --config ~/.apcget.conf \
 
 ### 2. MQTT センサーの追加
 
-`configuration.yaml` に追加:
+`configuration.yaml` に追加（トピック名は上記で指定したものに合わせてください）:
 
 ```yaml
 mqtt:
   sensor:
     - name: "UPS負荷"
-      state_topic: "apcget/ups-living"
+      state_topic: "apcget/my-ups"       # --mqtt-topic で指定した値に合わせる
       value_template: "{{ value_json.load }}"
       unit_of_measurement: "%"
     - name: "UPSバッテリー"
-      state_topic: "apcget/ups-living"
+      state_topic: "apcget/my-ups"
       value_template: "{{ value_json.battery }}"
       unit_of_measurement: "%"
     - name: "UPSランタイム"
-      state_topic: "apcget/ups-living"
+      state_topic: "apcget/my-ups"
       value_template: "{{ value_json.runtime }}"
       unit_of_measurement: "min"
     - name: "UPSステータス"
-      state_topic: "apcget/ups-living"
+      state_topic: "apcget/my-ups"
       value_template: "{{ value_json.status }}"
     - name: "UPS入力電圧"
-      state_topic: "apcget/ups-living"
+      state_topic: "apcget/my-ups"
       value_template: "{{ value_json.voltage }}"
       unit_of_measurement: "VAC"
     - name: "UPSバッテリー電圧"
-      state_topic: "apcget/ups-living"
+      state_topic: "apcget/my-ups"
       value_template: "{{ value_json.batteryvoltage }}"
       unit_of_measurement: "VDC"
 ```
@@ -104,7 +104,7 @@ mqtt:
 ### 3. cron で自動実行
 
 ```cron
-* * * * * /usr/bin/python3 /path/to/apcget.py --config /path/to/.apcget.conf --mqtt-send homeassistant.local --mqtt-topic apcget/ups-living --mqtt-user mqtt --mqtt-password mqttpass >/dev/null 2>&1
+* * * * * /usr/bin/python3 /path/to/apcget.py --config /path/to/.apcget.conf --mqtt-send homeassistant.local --mqtt-topic apcget/my-ups --mqtt-user mqtt --mqtt-password mqttpass >/dev/null 2>&1
 ```
 
 ### 複数台の UPS

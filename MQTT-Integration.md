@@ -22,13 +22,13 @@ brew install mosquitto
 ```bash
 python3 apcget.py 192.168.1.100 administrator password \
   --mqtt-send 192.168.1.200 \
-  --mqtt-topic apcget/ups-living
+  --mqtt-topic apcget/my-ups    # topic name can be any string you like
 ```
 
 | Option | Description | Default |
 |---|---|---|
 | `--mqtt-send` | MQTT broker address | (none) |
-| `--mqtt-topic` | MQTT topic | apcget/ups |
+| `--mqtt-topic` | MQTT topic (e.g. `apcget/ups-living`, `apcget/ups-office`) | apcget/ups |
 | `--mqtt-port` | MQTT broker port | 1883 |
 | `--mqtt-user` | MQTT username | (none) |
 | `--mqtt-password` | MQTT password | (none) |
@@ -53,7 +53,7 @@ All items are published as a single JSON message:
 ```bash
 python3 apcget.py --config ~/.apcget.conf \
   --mqtt-send 192.168.1.200 \
-  --mqtt-topic apcget/ups-living \
+  --mqtt-topic apcget/my-ups \
   --mqtt-user mqttuser \
   --mqtt-password mqttpass
 ```
@@ -69,32 +69,32 @@ python3 apcget.py --config ~/.apcget.conf \
 
 ### 2. Add MQTT Sensors
 
-Add to `configuration.yaml`:
+Add to `configuration.yaml` (replace the topic with the one you chose above):
 
 ```yaml
 mqtt:
   sensor:
     - name: "UPS Load"
-      state_topic: "apcget/ups-living"
+      state_topic: "apcget/my-ups"       # match your --mqtt-topic
       value_template: "{{ value_json.load }}"
       unit_of_measurement: "%"
     - name: "UPS Battery"
-      state_topic: "apcget/ups-living"
+      state_topic: "apcget/my-ups"
       value_template: "{{ value_json.battery }}"
       unit_of_measurement: "%"
     - name: "UPS Runtime"
-      state_topic: "apcget/ups-living"
+      state_topic: "apcget/my-ups"
       value_template: "{{ value_json.runtime }}"
       unit_of_measurement: "min"
     - name: "UPS Status"
-      state_topic: "apcget/ups-living"
+      state_topic: "apcget/my-ups"
       value_template: "{{ value_json.status }}"
     - name: "UPS Voltage"
-      state_topic: "apcget/ups-living"
+      state_topic: "apcget/my-ups"
       value_template: "{{ value_json.voltage }}"
       unit_of_measurement: "VAC"
     - name: "UPS Battery Voltage"
-      state_topic: "apcget/ups-living"
+      state_topic: "apcget/my-ups"
       value_template: "{{ value_json.batteryvoltage }}"
       unit_of_measurement: "VDC"
 ```
@@ -102,7 +102,7 @@ mqtt:
 ### 3. Automate with cron
 
 ```cron
-* * * * * /usr/bin/python3 /path/to/apcget.py --config /path/to/.apcget.conf --mqtt-send homeassistant.local --mqtt-topic apcget/ups-living --mqtt-user mqtt --mqtt-password mqttpass >/dev/null 2>&1
+* * * * * /usr/bin/python3 /path/to/apcget.py --config /path/to/.apcget.conf --mqtt-send homeassistant.local --mqtt-topic apcget/my-ups --mqtt-user mqtt --mqtt-password mqttpass >/dev/null 2>&1
 ```
 
 ### Multiple UPS Units
