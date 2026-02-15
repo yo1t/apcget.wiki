@@ -1,12 +1,13 @@
 # MQTT Integration
 
-apcget supports publishing all UPS status items to an MQTT broker via `mosquitto_pub`. This enables integration with Home Assistant and other MQTT-based systems.
+apcget supports publishing all UPS status items to an MQTT broker. Either `mosquitto_pub` or `paho-mqtt` is required (install one). `mosquitto_pub` is used if available; otherwise it falls back to `paho-mqtt`. This enables integration with Home Assistant and other MQTT-based systems.
 
 ## Prerequisites
 
-Install `mosquitto_pub` (Mosquitto client tools):
+Install **either** `mosquitto_pub` or `paho-mqtt`:
 
 ```bash
+# --- Option A: mosquitto_pub ---
 # RHEL / Amazon Linux
 sudo dnf install mosquitto
 
@@ -15,6 +16,9 @@ sudo apt install mosquitto-clients
 
 # macOS (Homebrew)
 brew install mosquitto
+
+# --- Option B: paho-mqtt (Python package) ---
+pip3 install paho-mqtt
 ```
 
 ## Sending Data

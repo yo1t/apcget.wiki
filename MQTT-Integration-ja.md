@@ -2,13 +2,14 @@
 
 [[English version|MQTT Integration]]
 
-apcget は `mosquitto_pub` を使用して、全 UPS ステータス項目を MQTT ブローカーに送信できます。Home Assistant などの MQTT 対応システムとの連携が可能です。
+apcget は全 UPS ステータス項目を MQTT ブローカーに送信できます。`mosquitto_pub` または `paho-mqtt` のいずれかが必要です。`mosquitto_pub` が利用可能な場合は優先的に使用し、なければ `paho-mqtt` にフォールバックします。Home Assistant などの MQTT 対応システムとの連携が可能です。
 
 ## 前提条件
 
-`mosquitto_pub`（Mosquitto クライアントツール）をインストール:
+`mosquitto_pub` または `paho-mqtt` の**いずれか**をインストール:
 
 ```bash
+# --- 方法 A: mosquitto_pub ---
 # RHEL / Amazon Linux
 sudo dnf install mosquitto
 
@@ -17,6 +18,9 @@ sudo apt install mosquitto-clients
 
 # macOS (Homebrew)
 brew install mosquitto
+
+# --- 方法 B: paho-mqtt（Python パッケージ） ---
+pip3 install paho-mqtt
 ```
 
 ## データ送信
