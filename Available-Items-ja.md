@@ -36,3 +36,17 @@ python3 apcget.py 192.168.1.100 admin password --load --runtime --voltage
 - 単位（%, VAC, VDC, 分）は出力に**含まれません**
 - 数値は PowerChute から取得したそのままの値です（例: `19.0`, `102.0`, `29`）
 - `--status` はテキスト文字列を返します（例: "オンライン", "Online"）
+
+## JSON 出力
+
+`--json` オプションで全項目を 1 つの JSON オブジェクトとして出力します:
+
+```bash
+python3 apcget.py 192.168.1.100 admin password --json
+```
+
+```json
+{"status": "オンライン", "load": "19.0", "runtime": "29", "voltage": "102.0", "battery": "100.0", "batteryvoltage": "13.7"}
+```
+
+Home Assistant やスクリプトとの連携に便利です。Home Assistant の設定については [MQTT 連携](MQTT-Integration-ja) を参照してください。
